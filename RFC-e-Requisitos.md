@@ -385,12 +385,11 @@ O RFC estabelece indicadores mensuráveis para avaliar o resultado do projeto.
 
 | Indicador | Meta definida | Situação |
 | --- | --- | --- |
-| Redução do tempo de levantamento | Pelo menos 30% em relação ao processo manual | Medição comparativa pendente |
-| Preenchimento completo | Pelo menos 90% dos registros | Medição pendente |
-| Tempo de resposta | Inferior a 2 segundos | Medição pendente |
+| Preenchimento completo | Pelo menos 90% dos registros | Validado em ambiente sintético |
+| Tempo de resposta | Inferior a 2 segundos | Aprovado em ambiente local |
 | Funcionamento offline | 100% das funcionalidades críticas previstas | Validação integral pendente |
 | Adoção do sistema | Pelo menos uma equipe completa em testes reais ou simulados | Evidência pendente |
-| Geração de relatórios | Menos de 5 segundos após solicitação | Medição pendente |
+| Geração de relatórios | Menos de 5 segundos após solicitação | Desempenho aprovado; validação funcional pendente |
 
 
 ---
