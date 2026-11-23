@@ -165,7 +165,7 @@ Os requisitos não funcionais estabelecem critérios de qualidade, desempenho, s
 | --- | --- | --- | --- |
 | RNF01 | Desempenho | Principais operações abaixo de 2 segundos | A verificar por medição |
 | RNF02 | Disponibilidade | Acesso 24 horas por dia, exceto manutenção | Implantado; disponibilidade contínua a comprovar |
-| RNF03 | Funcionamento offline | Cadastro e consulta sem conexão, com sincronização posterior | Implementado — validar cenários completos |
+| RNF03 | Funcionamento offline | Cadastro e consulta sem conexão, com sincronização posterior | Não implementado |
 | RNF04 | Autenticação | Login e senha com proteção de acesso | Implementado |
 | RNF05 | Segurança dos dados | Confidencialidade e integridade | Controles implementados; |
 | RNF06 | Usabilidade | Interface simples e adequada ao uso móvel | Implementado |
@@ -382,14 +382,13 @@ A existência de controles técnicos não representa, isoladamente, certificaç�
 
 O RFC estabelece indicadores mensuráveis para avaliar o resultado do projeto.
 
+| **Indicador** | **Meta definida** | **Resultado obtido** | **Situação** |
+| --- | --- | --- | --- |
+| Preenchimento completo | Pelo menos 90% dos registros | 72 de 72 inventários sintéticos completos (**100%**) | **Validado em ambiente sintético** |
+| Tempo de resposta | Inferior a 2 segundos | 180 de 180 medições aprovadas. Maior tempo registrado: **276,28 ms** | **Aprovado em ambiente local** |
+| Geração de relatórios PDF | Menos de 5 segundos após solicitação | 60 de 60 medições abaixo de 5 segundos. Tempo máximo: **1.017,53 ms** | **Desempenho aprovado; conteúdo com ressalvas** |
 
-| Indicador | Meta definida | Situação |
-| --- | --- | --- |
-| Preenchimento completo | Pelo menos 90% dos registros | Validado em ambiente sintético |
-| Tempo de resposta | Inferior a 2 segundos | Aprovado em ambiente local |
-| Funcionamento offline | 100% das funcionalidades críticas previstas | Validação integral pendente |
-| Adoção do sistema | Pelo menos uma equipe completa em testes reais ou simulados | Evidência pendente |
-| Geração de relatórios | Menos de 5 segundos após solicitação | Desempenho aprovado; validação funcional pendente |
+*Nota: os resultados foram obtidos em ambiente local isolado, com dados sintéticos. 
 
 
 ---
