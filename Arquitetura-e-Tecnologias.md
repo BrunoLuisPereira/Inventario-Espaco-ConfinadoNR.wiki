@@ -30,19 +30,21 @@ Os três diagramas abaixo seguem a divisão solicitada no RFC: **Contexto (C4 N�
 
 ### 3.1 C4 — Nível 1: contexto do sistema
 
-![C4 — Contexto — imagem original do RFC](diagramas-rfc/c4-contexto.png)
+<img width="1774" height="1545" alt="c4-contexto" src="https://github.com/user-attachments/assets/ad1f13c2-c8f8-439c-b5e1-d372d17e48ae" />
+
 
 **Limite do sistema.** O PostgreSQL e o gerador de PDF fazem parte da solução e, por isso, aparecem no diagrama de contêineres, em vez de serem tratados como serviços externos independentes. A geolocalização depende das permissões e dos recursos fornecidos pelo navegador/dispositivo.
 
 ### 3.2 C4 — Nível 2: contêineres
 
-![C4 — Contêineres — imagem original do RFC](diagramas-rfc/c4-containers.png)
+<img width="1774" height="1986" alt="c4-containers" src="https://github.com/user-attachments/assets/97f7fafa-ad88-48aa-b934-1287cde94e3d" />
+
 
 **Nota de implantação:** os contêineres acima representam a separação lógica. Na homologação AWS, a aplicação utiliza uma instância EC2 Ubuntu com Nginx, backend Node.js e PostgreSQL, e o CD gerencia releases e arquivos persistentes. O diagrama não representa o PostgreSQL como Amazon RDS nem presume execução de um cluster separado, pois essa não é a implantação comprovada. O frontend da release é servido por Nginx na infraestrutura da aplicação; o bucket S3 do CD é utilizado para **artefatos de publicação**, não deve ser confundido com armazenamento público do frontend.
 
 ### 3.3 C4 — Nível 3: componentes do backend
 
-![C4 — Componentes — imagem original do RFC](diagramas-rfc/c4-componentes.png)
+<img width="1219" height="2657" alt="c4-componentes" src="https://github.com/user-attachments/assets/fe40d7a8-6a3c-43c5-9b2a-c26834a21f61" />
 
 **Leitura do diagrama:** os componentes não constituem necessariamente serviços independentes ou microsserviços. São módulos do mesmo backend Express, organizados por responsabilidade. A ligação com o módulo de sincronização indica uma capacidade disponibilizada no servidor, **não a existência comprovada de uma fila offline no frontend**.
 
@@ -117,32 +119,6 @@ Referências: [CI aprovado na main — #45053002252](https://github.com/BrunoLui
 6. As regras de negócio avaliam os critérios previstos e sustentam a classificação.
 7. O sistema disponibiliza consulta e preparação de relatório.
 
-### 7.2 Geração e disponibilização do relatório
-
-```mermaid
-sequenceDiagram
-    participant U as Usuário
-    participant F as Frontend
-    participant A as API Express
-    participant B as PostgreSQL
-    participant P as PDFKit
-    participant D as Arquivos
-
-    U->>F: Solicita geração do relatório
-    F->>A: POST /api/relatorios/:id/gerar-pdf
-    A->>A: Valida JWT, permissões e ambiente
-    A->>B: Consulta dados e inicia transação
-    A->>P: Renderiza documento em memória
-    P-->>A: Buffer do PDF
-    A->>D: Grava arquivo e valida hash
-    A->>B: Registra geração, status e commit
-    A-->>F: Confirma geração e identificador
-    F->>A: GET da geração específica
-    A->>D: Lê arquivo autorizado
-    A-->>F: PDF para download
-```
-
-**Estado dos testes em 23/11/2026:** 60/60 medições de geração e disponibilidade pela API local ficaram abaixo de cinco segundos, em laboratório descartável e sem concorrência. Entretanto, os PDFs avaliados apresentaram **status “RASCUNHO” e ausência de data de emissão**. Portanto, o desempenho foi validado no laboratório, mas a **correção funcional do documento continua pendente**.
 
 ## 8. Segurança, multi-tenant e rastreabilidade
 
@@ -170,29 +146,9 @@ O armazenamento de fotografias e PDFs requer controle de caminhos, autorização
 
 **Funcionamento offline.** O RFC prevê IndexedDB, status `PENDENTE`, `SINCRONIZADO`, `CONFLITO` e `ERRO`, além de resolução explícita de conflitos. No commit analisado, o frontend não demonstrou implementação completa dessa estratégia. Em teste real no iPhone, com Modo Avião ativado, o cadastro de campanha falhou e precisou ser realizado novamente após o retorno da conexão. O backend possui endpoints relacionados à sincronização, mas essa capacidade **não equivale à garantia de funcionamento offline no dispositivo**.
 
-**Relatórios.** O fluxo tem desempenho satisfatório nos testes sintéticos, mas a situação “RASCUNHO” e a data ausente em PDFs gerados pela API devem ser corrigidas e revalidadas.
-
 **Responsabilidade técnica.** O RFC exige confirmação eletrônica antes da emissão final (RF15/RN11). Essa exigência deve continuar destacada como ponto que depende de implementação ou evidência funcional específica, sem equiparar o simples preenchimento de nome, CREA e ART a uma confirmação eletrônica.
 
-**Operação e qualidade.** Métricas da API e infraestrutura Prometheus/Grafana estão previstas no repositório; a presença da configuração não comprova operação permanente do monitoramento. Os resultados dos KPIs são limitados aos ambientes e cenários documentados.
-
-## 11. Rastreabilidade com o RFC
-
-| Elemento arquitetural | Requisitos ou seções relacionadas |
-| --- | --- |
-| Campanhas e locais | RF01–RF05; seção 5 do RFC |
-| Checklist, regras e classificação | RF06–RF08, RF14; RN01–RN06 e RN10 |
-| Persistência e consultas | RF09–RF11; RNF10 |
-| PDF e relatórios | RF12–RF13; RN09; KPI de geração em 5 s |
-| Autenticação e acesso | RNF04–RNF05; RF12-AC e RF13-AC (identificadores diferenciados nesta Wiki) |
-| Responsabilidade técnica | RF15 e RN11 |
-| Interface responsiva | RNF06–RNF07 |
-| Desempenho e disponibilidade | RNF01–RNF02; KPIs de tempo de resposta |
-| Offline e sincronização | RNF03; estratégia descrita na seção 5 do RFC |
-
-> **Nota sobre a numeração:** o RFC assinado contém uma duplicidade de RF12 e RF13 em requisitos de controle de acesso. Nesta Wiki, as referências **RF12-AC** e **RF13-AC** diferenciam esses requisitos sem alterar o documento original.
-
-## 12. Referências e evidências
+## 11. Referências e evidências
 
 - [Repositório Inventário NR-33](https://github.com/BrunoLuisPereira/Inventario-Espaco-ConfinadoNR)
 - [RFC e Requisitos — Wiki](RFC-e-Requisitos)
