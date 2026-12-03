@@ -63,6 +63,24 @@ O arquivo [`infra/observabilidade/compose.yml`](https://github.com/BrunoLuisPere
 
 O repositório inclui provisionamento automático da fonte de dados **Prometheus** (`uid: nr33-prometheus`) e do dashboard **“NR-33 — Observabilidade da API”**. Essas definições de configuração não comprovam a existência de dados históricos coletados.
 
+### 3.4 Monitoramento da infraestrutura AWS — Amazon CloudWatch
+
+A infraestrutura da aplicação hospedada na AWS EC2 conta com o monitoramento nativo do Amazon CloudWatch, permitindo acompanhar o desempenho e a utilização dos recursos computacionais do servidor.
+
+As principais métricas monitoradas são:
+
+- Utilização de CPU;
+- Entrada e saída de dados na rede;
+- Entrada e saída de pacotes de rede;
+- Utilização e saldo de créditos de CPU;
+- Requisições de metadados sem token.
+
+O monitoramento auxilia na identificação de comportamentos anormais, na análise de desempenho e no acompanhamento operacional da infraestrutura em nuvem.
+
+**Figura — Painel de monitoramento da instância EC2 no Amazon CloudWatch.**
+
+*Fonte: AWS Management Console (2026).*
+
 ## 4. Catálogo das métricas implementadas
 
 | Métrica | Tipo | O que mede |
